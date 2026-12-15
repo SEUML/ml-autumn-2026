@@ -1,0 +1,139 @@
+\documentclass[12pt,letterpaper,onecolumn]{exam}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[lmargin=71pt,tmargin=1in]{geometry}
+
+\begin{document}
+\thispagestyle{empty}
+\begingroup
+    \centering
+    \LARGE Machine Learning\\
+    \LARGE Homework 4\\[0.5em]
+    \normalsize Released: Dec. 16, 2026 \qquad Due: Dec. 31, 2026\\[0.5em]
+    \large Fill your Name \qquad Fill your Student ID\par
+\endgroup
+\noindent\rule{\textwidth}{0.4pt}\par
+\printanswers
+\renewcommand{\solutiontitle}{\noindent\textbf{Ans:}\enspace}
+
+\begin{questions}
+    \question Table~\ref{tab:tree} lists repair requests with categorical features Fault group, Impact and Backup (spare availability). Urgent is the target; request IDs are not features.
+
+    \begin{table}[ht]
+        \centering
+        \footnotesize
+        \renewcommand{\arraystretch}{0.9}
+        \begin{tabular}{ccccc}
+            \toprule
+            Request & Fault group & Impact & Backup & Urgent\\
+            \midrule
+            R1  & Power   & High & No  & Yes\\
+            R2  & Sensor  & High & Yes & No\\
+            R3  & Network & High & No  & Yes\\
+            R4  & Power   & High & Yes & Yes\\
+            R5  & Sensor  & High & No  & Yes\\
+            R6  & Network & High & Yes & Yes\\
+            R7  & Power   & Low  & Yes & Yes\\
+            R8  & Sensor  & Low  & Yes & No\\
+            R9  & Network & Low  & No  & No\\
+            R10 & Power   & Low  & No  & No\\
+            R11 & Sensor  & Low  & No  & No\\
+            R12 & Network & Low  & Yes & No\\
+            \bottomrule
+        \end{tabular}
+        \caption{Equipment repair requests.} \label{tab:tree}
+    \end{table}
+
+    Use ID3 with one branch per categorical value and base-2 entropy. Retain full precision until reporting entropy and gains to four decimals.
+    \begin{parts}
+        \part Compute the overall entropy of the target.
+        \part Compute the information gain of each of the three features and select the root feature. Show the class counts in each branch.
+        \part Within \textit{Impact = High}, compute the two remaining gains and choose the next split. Stop here; do not expand other branches.
+        \part Predict the label and give the decision path for a new request: \textit{Fault group = Power}, \textit{Impact = High}, \textit{Backup = No}.
+    \end{parts}
+
+    \begingroup
+    \renewcommand{\partshook}{\setlength{\itemsep}{0pt}}
+    \begin{solution}
+        \begin{parts}
+            \part
+            \part
+            \part
+            \part
+        \end{parts}
+    \end{solution}
+    \endgroup
+
+    \newpage
+    \question Three classifiers label email messages as spam ($1$) or legitimate ($0$). Their predictions on six messages are shown in Table~\ref{tab:vote}. The ensemble uses simple majority voting: it predicts $1$ if at least two classifiers predict $1$, and otherwise predicts $0$.
+
+    \begin{table}[ht]
+        \centering
+        \begin{tabular}{c|rrrrrr}
+            \toprule
+            Message & M1 & M2 & M3 & M4 & M5 & M6\\
+            \midrule
+            True label & 1 & 0 & 1 & 0 & 0 & 1\\
+            $C_1$      & 0 & 1 & 1 & 0 & 0 & 1\\
+            $C_2$      & 1 & 1 & 0 & 0 & 0 & 1\\
+            $C_3$      & 1 & 0 & 1 & 1 & 1 & 1\\
+            \bottomrule
+        \end{tabular}
+        \caption{Email labels and classifier predictions.} \label{tab:vote}
+    \end{table}
+
+    \begin{parts}
+        \part Give the ensemble prediction for every message. Compute the accuracy and error rate of each base classifier and of the ensemble on these six messages. Explain the ensemble's errors using the overlap between the base classifiers' errors.
+        \part In a separate theoretical model, suppose each of three binary classifiers is correct with the same probability $p$, where $1/2<p<1$. For the same randomly drawn test example, their correctness events are mutually independent. Derive the majority-vote accuracy as a function of $p$ and show that it exceeds $p$. Evaluate it at $p=0.75$.
+        \part Instead, suppose the three classifiers are correct on exactly the same examples and wrong on exactly the same examples, each with accuracy $p$. What is the majority-vote accuracy now? Explain what this comparison says about error diversity. Can the prediction table alone uniquely identify whether the classifiers were trained using Bagging, Random Forest, or Boosting? Justify your answer.
+    \end{parts}
+    Report numerical accuracies and error rates to four decimal places.
+
+    \begin{solution}
+        \begin{parts}
+            \part
+            \part
+            \part
+        \end{parts}
+    \end{solution}
+
+    \newpage
+    \question A campus groups eight service sites around two representative hubs, each selected from the existing sites. Their locations are given in Table~\ref{tab:sites}. Both coordinates use the same grid unit. Use $k=2$ and Manhattan distance
+    \[
+        d(x_i,x_j)=|x_{i1}-x_{j1}|+|x_{i2}-x_{j2}|.
+    \]
+
+    \begin{table}[ht]
+        \centering
+        \begin{tabular}{c|rrrrrrrr}
+            \toprule
+            Site & A & B & C & D & E & F & G & H\\
+            \midrule
+            Coordinate 1 & 1 & 1 & 2 & 4 & 7 & 8 & 9 & 10\\
+            Coordinate 2 & 1 & 3 & 2 & 3 & 5 & 6 & 6 & 9\\
+            \bottomrule
+        \end{tabular}
+        \caption{Campus service sites.} \label{tab:sites}
+    \end{table}
+
+    Initialize the medoids at \textbf{D and H}. Use the following k-medoids iteration:
+    \begin{itemize}
+        \item Assign every site to its nearest current medoid. If distances tie, choose the medoid with the alphabetically earlier ID.
+        \item For each cluster $G_j$, evaluate every member $q\in G_j$ as a candidate medoid using $S_j(q)=\sum_{i\in G_j}d(x_i,x_q)$, and choose a minimizer.
+        \item If several candidates minimize $S_j$, retain the current medoid if it is one of them; otherwise choose the candidate with the alphabetically earliest ID.
+        \item Update both medoids simultaneously. Stop if neither medoid changes; otherwise repeat the assignment and update.
+    \end{itemize}
+
+    \begin{parts}
+        \part Run this procedure until it stops. At each assignment step, show the distances to the two current medoids and the resulting clusters. At each update step, report every candidate's within-cluster distance sum and the selected medoid.
+        \part State the final medoids and clusters. Compare the total distance after the initial assignment with the final total, where $J=\sum_j\sum_{i\in G_j}d(x_i,m_j)$ and $m_j$ is cluster $G_j$'s medoid. Explain why the procedure stops at your result.
+    \end{parts}
+
+    \begin{solution}
+        \begin{parts}
+            \part
+            \part
+        \end{parts}
+    \end{solution}
+\end{questions}
+\end{document}
