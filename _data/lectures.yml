@@ -190,6 +190,7 @@
     <strong> Clustering </strong>
   slides: "../assets/slides/lecture12.pdf"
   readings:
+    - <a href="../assets/demos/Clustering-Classroom.html" target="_blank" rel="noopener">Clustering 课堂演示</a>
   logistics:
 
 - date: Tues, 2026/12/22
@@ -197,6 +198,7 @@
     <strong> Clustering (continued)</strong>
   slides: "../assets/slides/lecture12.pdf"
   readings:
+    - <a href="../assets/demos/Clustering-Classroom.html" target="_blank" rel="noopener">Clustering 课堂演示</a>
   logistics: <strong>实验课提醒：今天 11-12节，教一-408（第14周）</strong>
 
 - date: Thurs, 2026/12/24
